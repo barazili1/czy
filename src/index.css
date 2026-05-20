@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@400;500;700;800;900&family=Oxanium:wght@400;600;800&family=Cairo:wght@300;400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Cairo", "Tajawal", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Unbounded", "Cairo", "Tajawal", sans-serif;
+  --font-tech: "Oxanium", "Cairo", sans-serif;
+  
+  --color-brand-blue: #007bff;
+  --color-brand-blue-dark: #0056b3;
+  --color-brand-gray: rgba(255, 255, 255, 0.05);
+  --color-brand-black: #ffffff;
+  --color-brand-dark: #0f1218;
+
+  --radius-4xl: 40px;
+
+  @keyframes shimmer {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(100%); }
+  }
+
+  --animate-shimmer: shimmer 2s infinite linear;
+}
+
+@layer base {
+  body {
+    @apply font-sans text-white bg-black selection:bg-brand-blue/30;
+  }
+}
+
+/* RTL class removed */
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(3deg); }
+}
+
+.animate-float {
+  animation: float 8s ease-in-out infinite;
+}
+
+.unbounded-bold {
+  font-family: "Unbounded", sans-serif;
+  font-weight: 800;
+}
+
+/* Premium Glowing Scrollbars for futuristic theme */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.01);
+  border-radius: 99px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(0, 123, 255, 0.25);
+  border-radius: 99px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 123, 255, 0.45);
+}
+
+/* Custom utility to hide scrollbars completely */
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+}
+.no-scrollbar {
+  -ms-overflow-style: none !important;  /* IE and Edge */
+  scrollbar-width: none !important;  /* Firefox */
+}
